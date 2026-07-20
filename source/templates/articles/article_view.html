@@ -36,7 +36,20 @@
                 </button>
             {% endif %}
         </div>
+        {% if user.is_authenticated %}
+            <div class="comments-badge">
+                <span class="comments-icon">💬</span>
 
+                <span>Комментарии</span>
+            
+                <span
+                    class="comments-count"
+                    data-url="{% url 'articles:comments-count' article.pk %}">
+                    {{ article.comments.count }}
+                </span>
+            
+            </div>
+        {% endif %}
     </div>
         <div class="card my-5">
         <div class="card-header">

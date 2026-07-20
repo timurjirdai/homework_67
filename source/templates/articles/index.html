@@ -30,14 +30,39 @@
                         <span>Блог: {% if article.blog %}{{ article.blog.title }}{% else %}---{% endif %}</span>
                     </div>
                     <div class="text-end me-3">
-
+                        {% if user.is_authenticated %}
+                            <div class="comments-info">
+                                <span class="comments-icon">💬</span>
+                                
+                                <span class="comments-title">
+                                    Комментарии
+                                </span>
+                            
+                                <span
+                                    class="comments-count"
+                                    data-url="{% url 'articles:comments-count' article.pk %}"
+                                    id="comments-count-{{ article.pk }}">
+                                    
+                                    {{ article.comments.count }}
+                            
+                                </span>
+                            </div>
+                        {% endif %}
                         <a href="{% url 'articles:update' article.pk %}" class="btn btn-outline-warning">
                             <i class="fa-regular fa-pen-to-square"></i>
                         </a>
                         <a href="{% url 'articles:delete' article.pk %}" class="btn btn-outline-danger">
                             <i class="fa-regular fa-trash-can"></i>
                         </a>
-
+                        {% if user.is_authenticated %}
+                            <button
+                                class="like-btn" data-url="{% url 'articles:api-like' article.pk %}" 
+                                    data-counter-id="count-{{ article.pk }}">❤️ 
+                                <span id="count-{{ article.pk }}">
+                                    {{ article.likes.count }}
+                                </span>
+                            </button>
+                        {% endif %}
                     </div>
                 </div>
             </a>
