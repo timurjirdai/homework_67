@@ -30,4 +30,13 @@ class CommentCreateView(CreateView):
         return super().form_valid(form)
 
 
+class CommentCountView(View):
+    def get(self, request, pk):
+        article = get_object_or_404(
+            Article,
+            pk=pk
+        )
 
+        return JsonResponse({
+            "comments_count": article.comments.count()
+        })
