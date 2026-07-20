@@ -91,3 +91,28 @@ class ArticleDeleteView(DeleteView):
         if self.request.method == 'POST':
             kwargs['instance'] = self.object
         return kwargs
+
+
+class ArticlesApi(View):
+    def post(self, request, pk):
+
+        article = get_object_or_404(
+            Article,
+            pk=pk
+        )
+
+        like, created = ArticleLike.objects.get_or_create(
+            user=request.user,
+            article=article
+        )
+
+        if created:
+            liked = True
+        else:
+            like.delete()
+            liked = False
+
+        return JsonResponse({
+            "likes_count": article.likes.count(),
+            "liked": liked
+        })
