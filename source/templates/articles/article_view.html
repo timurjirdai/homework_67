@@ -26,7 +26,15 @@
             <a href="{% url 'articles:delete' article.pk %}" class="btn btn-outline-danger">
                 <i class="fa-regular fa-trash-can"></i>
             </a>
-
+            {% if user.is_authenticated %}
+                <button
+                    class="like-btn" data-url="{% url 'articles:api-like' article.pk %}" 
+                        data-counter-id="count-{{ article.pk }}">❤️ 
+                    <span id="count-{{ article.pk }}">
+                        {{ article.likes.count }}
+                    </span>
+                </button>
+            {% endif %}
         </div>
 
     </div>
