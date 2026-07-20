@@ -20,5 +20,6 @@ urlpatterns = [
     path("article/<int:pk>/delete/", ArticleDeleteView.as_view(), name="delete"),
     path("article/<int:pk>/comment-add/", CommentCreateView.as_view(), name="comment-create"),
     path("api/article/<int:pk>/like/", ArticlesApi.as_view(), name="api-like"),
+    path("api/article/<int:pk>/comments/", CommentCountView.as_view(),name="comments-count"),
 ]
 
