@@ -1,0 +1,48 @@
+[
+{
+    "model": "articles.article",
+    "pk": 1,
+    "fields": {
+        "title": "asdasdasdasd",
+        "content": "asdasdasd",
+        "author": "asdasdasd",
+        "created_at": "2026-07-26T17:32:38.770Z",
+        "updated_at": "2026-07-26T17:32:38.770Z",
+        "status": "new"
+    }
+},
+{
+    "model": "articles.article",
+    "pk": 2,
+    "fields": {
+        "title": "12312312ывыававфыав",
+        "content": "3ффывфывфы",
+        "author": "фывфывфыв",
+        "created_at": "2026-07-27T07:49:06.284Z",
+        "updated_at": "2026-07-27T07:49:06.284Z",
+        "status": "new"
+    }
+},
+{
+    "model": "articles.comment",
+    "pk": 2,
+    "fields": {
+        "created_at": "2026-07-27T07:49:37.640Z",
+        "updated_at": "2026-07-27T07:49:37.640Z",
+        "article": 1,
+        "text": "фывфывфывфывфыв",
+        "author": "Автор 1"
+    }
+},
+{
+    "model": "articles.comment",
+    "pk": 3,
+    "fields": {
+        "created_at": "2026-07-27T08:02:33.879Z",
+        "updated_at": "2026-07-27T08:02:33.879Z",
+        "article": 1,
+        "text": "Отличная статья!",
+        "author": "AnonymousUser"
+    }
+}
+]
